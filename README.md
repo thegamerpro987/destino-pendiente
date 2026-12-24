@@ -1,3 +1,2 @@
 # destino-pendiente
-Frist clue Solved yay
-???
+Un uma recordatorio que a pesar de lo poco yo lo valoro muchisimo unu
