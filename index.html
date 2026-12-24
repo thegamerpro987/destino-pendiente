@@ -1,415 +1,476 @@
-
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090d">
-  <title>Destino pendiente</title>
+  <meta name="theme-color" content="#080b18">
+  <title>Una noche para recordar ✨</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
     :root {
-      color-scheme: dark;
-      --bg: #08090d;
-      --panel: rgba(18, 20, 28, .78);
-      --line: rgba(255,255,255,.12);
-      --muted: #858a9a;
-      --white: #f5f6fb;
-      --accent: #b9c7ff;
+      --night: #080b18;
+      --night2: #11162b;
+      --gold: #f6d58a;
+      --cream: #fff8e9;
+      --muted: #c5c1c0;
+      --pink: #f2a6b3;
+      --glass: rgba(18, 22, 43, .72);
     }
 
     * { box-sizing: border-box; }
-
+    html { min-height: 100%; scroll-behavior: smooth; }
     body {
-      margin: 0;
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      overflow: hidden;
-      color: var(--white);
+      margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--cream);
       background:
-        radial-gradient(ellipse at 50% 42%, rgba(64, 78, 130, .16), transparent 48%),
-        radial-gradient(ellipse at 80% 10%, rgba(75, 50, 100, .10), transparent 40%),
-        var(--bg);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        radial-gradient(ellipse at 50% 105%, rgba(91, 53, 116, .32), transparent 48%),
+        radial-gradient(ellipse at 12% 12%, rgba(39, 77, 120, .25), transparent 35%),
+        linear-gradient(160deg, #080b18, #111329 55%, #090d1c);
+      font-family: 'DM Sans', sans-serif;
     }
-
     body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: .13;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .35; z-index: 0;
+      background-image:
+        radial-gradient(1px 1px at 8% 18%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 22% 72%, #fff 99%, transparent),
+        radial-gradient(2px 2px at 38% 24%, #f6d58a 99%, transparent),
+        radial-gradient(1px 1px at 54% 82%, #fff 99%, transparent),
+        radial-gradient(1px 1px at 73% 15%, #fff 99%, transparent),
+        radial-gradient(2px 2px at 89% 57%, #f6d58a 99%, transparent),
+        radial-gradient(1px 1px at 95% 8%, #fff 99%, transparent);
+      background-size: 310px 270px;
+      animation: twinkle 5s ease-in-out infinite alternate;
     }
+    @keyframes twinkle { from { opacity: .18; } to { opacity: .5; } }
 
-    main {
-      width: min(760px, 100%);
-      position: relative;
-      text-align: center;
+    #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    .intro {
+      min-height: 100svh; display: grid; place-items: center; padding: 28px 18px;
+      position: relative; z-index: 1; text-align: center;
+      transition: opacity .8s ease, transform .8s ease;
     }
-
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      margin-bottom: 32px;
+    .intro.hide { opacity: 0; transform: translateY(-22px) scale(.98); pointer-events: none; position: absolute; inset: 0; }
+    .intro-inner { width: min(680px, 100%); }
+    .eyebrow {
+      color: var(--gold); text-transform: uppercase; letter-spacing: .28em;
+      font-size: 10px; font-weight: 700; margin-bottom: 20px;
     }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px rgba(185,199,255,.85);
-      animation: pulse 2s infinite;
+    h1, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; }
+    .intro h1 { font-size: clamp(38px, 8vw, 76px); line-height: 1.05; margin: 0; }
+    .intro p { color: var(--muted); line-height: 1.8; max-width: 470px; margin: 18px auto 0; font-size: 14px; }
+    .launch-zone { height: 230px; display: grid; place-items: center; position: relative; margin: 12px 0 0; }
+    .launch-zone::after {
+      content: ""; position: absolute; width: 180px; height: 26px; bottom: 28px;
+      background: radial-gradient(ellipse, rgba(246,213,138,.2), transparent 70%); filter: blur(8px);
     }
-
-    h1 {
-      font-size: clamp(28px, 6vw, 54px);
-      line-height: 1.12;
-      letter-spacing: .08em;
-      font-weight: 500;
-      margin: 0 0 16px;
+    .rocket-button {
+      border: 0; background: transparent; cursor: pointer; position: relative; z-index: 2;
+      width: 110px; height: 150px; display: grid; place-items: center;
+      transition: transform .25s ease; -webkit-tap-highlight-color: transparent;
     }
-
-    .subtitle {
-      color: #a4a8b7;
-      font-size: clamp(12px, 2vw, 14px);
-      line-height: 1.8;
-      margin: 0 auto;
+    .rocket-button:hover { transform: translateY(-7px) rotate(-4deg); }
+    .rocket-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 8px; border-radius: 50%; }
+    .rocket { font-size: 76px; display: block; filter: drop-shadow(0 0 22px rgba(255,190,103,.4)); transform: rotate(-42deg); }
+    .rocket-button::after {
+      content: ""; position: absolute; width: 13px; height: 55px; border-radius: 50%;
+      background: linear-gradient(#fff4bd, #ff9c58, transparent); filter: blur(7px);
+      bottom: 0; left: 48px; opacity: .7; animation: flame .45s ease-in-out infinite alternate;
     }
-
-    .rule {
-      width: 72px;
-      height: 1px;
-      background: var(--line);
-      margin: 34px auto;
+    @keyframes flame { to { transform: scaleY(.65); opacity: .35; } }
+    .launch-hint { color: #d8c9a9; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .launch-button {
+      margin-top: 8px; border: 1px solid rgba(246,213,138,.45); border-radius: 999px;
+      padding: 12px 22px; color: var(--gold); background: rgba(246,213,138,.07);
+      font: inherit; font-size: 12px; letter-spacing: .08em; cursor: pointer;
+      transition: background .2s, transform .2s;
     }
+    .launch-button:hover { background: rgba(246,213,138,.15); transform: translateY(-2px); }
 
-    .timer {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin: 0 auto;
-      max-width: 640px;
+    .experience {
+      display: none; position: relative; z-index: 2; min-height: 100svh;
+      padding: 42px 18px 34px; align-items: center; justify-content: center;
     }
-
-    .unit {
-      padding: clamp(14px, 3vw, 24px) 8px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: linear-gradient(160deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
-      box-shadow: 0 12px 40px rgba(0,0,0,.12);
+    .experience.visible { display: flex; animation: arrive .9s ease both; }
+    @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
+    .content { width: min(850px, 100%); margin: auto; text-align: center; }
+    .step-label { color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: .28em; margin-bottom: 16px; }
+    .panel {
+      border: 1px solid rgba(246,213,138,.2); border-radius: 26px;
+      background: linear-gradient(145deg, rgba(28,32,57,.82), rgba(12,16,34,.78));
+      box-shadow: 0 24px 90px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.04);
+      padding: clamp(26px, 6vw, 58px); backdrop-filter: blur(14px);
     }
-
-    .number {
-      display: block;
-      font-size: clamp(27px, 6vw, 48px);
-      font-weight: 400;
-      letter-spacing: -.06em;
-      font-variant-numeric: tabular-nums;
+    .panel h2 { font-size: clamp(34px, 6vw, 58px); line-height: 1.12; margin: 0 0 22px; }
+    .message {
+      max-width: 650px; margin: auto; color: #e4dfdc; font-size: clamp(14px, 2vw, 17px);
+      line-height: 2; white-space: pre-line;
     }
-
-    .label {
-      display: block;
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: .16em;
+    .signature { margin-top: 28px; color: var(--gold); font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-style: italic; }
+    .divider { width: 58px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 28px auto; }
+    .collage {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px;
+      margin: 30px auto 22px; max-width: 720px;
     }
-
-    .date {
-      margin-top: 28px;
-      color: var(--accent);
-      font-size: 12px;
-      letter-spacing: .28em;
+    .photo-card {
+      min-height: 155px; aspect-ratio: 4 / 5; overflow: hidden; position: relative;
+      border: 7px solid #fff9ec; border-bottom-width: 25px; border-radius: 3px;
+      background: linear-gradient(145deg, #4c536f, #202944);
+      box-shadow: 0 12px 28px rgba(0,0,0,.28); transform: rotate(var(--tilt, -2deg));
     }
-
-    footer {
-      margin-top: 54px;
-      color: #565b6a;
-      font-size: 10px;
-      letter-spacing: .12em;
+    .photo-card:nth-child(even) { transform: translateY(12px) rotate(2deg); }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .photo-card.has-image img { display: block; }
+    .photo-card .placeholder {
+      position: absolute; inset: 0; display: grid; place-items: center; padding: 12px;
+      color: rgba(255,255,255,.75); font-size: 11px; line-height: 1.5; text-align: center;
+      background: radial-gradient(circle at 25% 25%, rgba(255,255,255,.18), transparent 35%), linear-gradient(145deg,#59617e,#27314e);
     }
+    .photo-card.has-image .placeholder { display: none; }
+    .photo-note { color: #e8d9c3; font-family: 'Playfair Display', Georgia, serif; font-size: 18px; font-style: italic; margin: 24px auto 0; }
+    .final-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; text-align: left; margin-top: 28px; }
+    .final-copy { color: #e4dfdc; line-height: 1.9; font-size: 15px; white-space: pre-line; }
+    .final-photo {
+      min-height: 300px; aspect-ratio: 4 / 5; position: relative; overflow: hidden;
+      border: 1px solid rgba(246,213,138,.35); border-radius: 18px;
+      background: radial-gradient(circle at 50% 35%, rgba(246,213,138,.18), transparent 40%), linear-gradient(145deg,#303958,#171d35);
+      display: grid; place-items: center; box-shadow: 0 18px 48px rgba(0,0,0,.25);
+    }
+    .final-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+    .final-photo.has-image img { display: block; }
+    .final-placeholder { color: #f5dfb4; font-family: 'Playfair Display', Georgia, serif; font-size: 23px; text-align: center; padding: 20px; }
+    .final-photo.has-image .final-placeholder { display: none; }
+    .controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 28px; }
+    .nav-btn {
+      border: 1px solid rgba(246,213,138,.4); border-radius: 999px; padding: 12px 21px;
+      background: rgba(246,213,138,.08); color: var(--cream); font: inherit; font-size: 12px;
+      cursor: pointer; transition: .2s;
+    }
+    .nav-btn:hover { background: rgba(246,213,138,.18); transform: translateY(-2px); }
+    .nav-btn.primary { background: var(--gold); color: #242033; border-color: var(--gold); font-weight: 700; }
+    .nav-btn:disabled { opacity: .3; cursor: default; transform: none; }
+    .progress { color: #a8a4b0; font-size: 10px; letter-spacing: .2em; min-width: 48px; }
+    .restart { margin-top: 22px; background: none; border: 0; color: #a9a4b1; font: inherit; font-size: 11px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+    .restart:hover { color: var(--gold); }
 
-    /* BOTÓN SECRETO */
 
+    /* MENSAJE SECRETO */
     .secret-button {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      width: 35px;
-      height: 35px;
-      border: 1px solid rgba(185,199,255,.12);
-      border-radius: 50%;
-      background: rgba(255,255,255,.015);
-      color: rgba(185,199,255,.35);
-      font-family: inherit;
-      font-size: 15px;
-      cursor: pointer;
-      opacity: .35;
-      transition: opacity .3s, background .3s, border-color .3s;
-      z-index: 10;
+      position: fixed; left: 18px; bottom: 18px; z-index: 12;
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(246,213,138,.18); background: rgba(255,255,255,.035);
+      color: rgba(246,213,138,.48); font: 16px 'DM Sans', sans-serif;
+      cursor: pointer; opacity: .42; transition: .25s; backdrop-filter: blur(6px);
     }
-
-    .secret-button:hover {
-      opacity: 1;
-      background: rgba(185,199,255,.08);
-      border-color: rgba(185,199,255,.4);
+    .secret-button:hover, .secret-button:focus-visible {
+      opacity: 1; background: rgba(246,213,138,.12);
+      border-color: rgba(246,213,138,.65); transform: rotate(12deg);
+      outline: none; box-shadow: 0 0 20px rgba(246,213,138,.12);
     }
-
-    /* VENTANA DE LA PISTA */
-
     .secret-overlay {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      background: rgba(0,0,0,.55);
-      backdrop-filter: blur(5px);
-      z-index: 20;
-
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .3s, visibility .3s;
+      position: fixed; inset: 0; z-index: 30; display: grid; place-items: center;
+      padding: 20px; background: rgba(3,5,13,.72); backdrop-filter: blur(9px);
+      opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s;
     }
-
-    .secret-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
-
+    .secret-overlay.active { opacity: 1; visibility: visible; }
     .secret-window {
-      position: relative;
-      width: min(390px, 100%);
-      padding: 32px 28px;
-      border: 1px solid rgba(185,199,255,.2);
-      border-radius: 12px;
-      background: rgba(13,15,23,.97);
-      box-shadow: 0 20px 80px rgba(0,0,0,.55);
-
-      transform: translateY(12px) scale(.97);
-      transition: transform .3s;
+      width: min(420px, 100%); position: relative; padding: 38px 30px 32px;
+      border: 1px solid rgba(246,213,138,.32); border-radius: 20px;
+      background: linear-gradient(145deg, rgba(31,35,60,.98), rgba(11,15,31,.98));
+      box-shadow: 0 25px 90px rgba(0,0,0,.58), 0 0 45px rgba(246,213,138,.07);
+      text-align: center; transform: translateY(14px) scale(.97); transition: transform .3s;
     }
+    .secret-overlay.active .secret-window { transform: translateY(0) scale(1); }
+    .secret-title { color: var(--gold); font-size: 10px; letter-spacing: .25em; text-transform: uppercase; margin-bottom: 22px; }
+    .secret-message { color: #e9e2dc; font-family: 'Playfair Display', Georgia, serif; font-size: 19px; line-height: 1.8; white-space: pre-line; }
+    .secret-line { width: 46px; height: 1px; margin: 24px auto 0; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .secret-close { position: absolute; top: 11px; right: 15px; border: 0; background: transparent; color: #aaa7b3; font-size: 25px; cursor: pointer; }
+    .secret-close:hover { color: var(--cream); }
 
-    .secret-overlay.active .secret-window {
-      transform: translateY(0) scale(1);
+    @media (max-width: 620px) {
+      .collage { grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 390px; }
+      .photo-card { min-height: 145px; }
+      .final-layout { grid-template-columns: 1fr; text-align: center; }
+      .final-photo { width: min(330px, 100%); min-height: 320px; margin: auto; order: -1; }
+      .panel { border-radius: 20px; }
+      .experience { padding-top: 26px; }
     }
-
-    .secret-title {
-      color: var(--accent);
-      font-size: 10px;
-      letter-spacing: .25em;
-      margin-bottom: 22px;
-      text-align: center;
-    }
-
-    .secret-message {
-      color: #c4c7d4;
-      font-size: 13px;
-      line-height: 2;
-      text-align: center;
-      letter-spacing: .035em;
-    }
-
-    .secret-close {
-      position: absolute;
-      top: 12px;
-      right: 15px;
-      border: none;
-      background: transparent;
-      color: #858a9a;
-      font-size: 22px;
-      cursor: pointer;
-      transition: color .2s;
-    }
-
-    .secret-close:hover {
-      color: var(--white);
-    }
-
-    .secret-line {
-      width: 40px;
-      height: 1px;
-      background: rgba(185,199,255,.35);
-      margin: 22px auto 0;
-    }
-
-    @keyframes pulse {
-      50% {
-        opacity: .45;
-        box-shadow: 0 0 5px rgba(185,199,255,.3);
-      }
-    }
-
-    @media (max-width: 420px) {
-      body { padding: 18px; }
-      .timer { gap: 7px; }
-      .label { font-size: 8px; letter-spacing: .08em; }
-      .status { margin-bottom: 26px; font-size: 9px; }
-      footer { margin-top: 42px; }
-      .secret-button { bottom: 14px; left: 14px; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
-
 <body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
 
-  <main>
-    <div class="status">
-      <span class="dot"></span>
-      SEÑAL DETECTADA
-      <span>·</span>
-      DESTINO PENDIENTE
+  <section class="intro" id="intro">
+    <div class="intro-inner">
+      <div class="eyebrow">Una pequeña sorpresa para ti</div>
+      <h1>Que comience<br>la magia.</h1>
+      <p>Hay recuerdos que merecen cerrar el año con luces en el cielo. Pulsa el fueguito y descubre lo que preparé.</p>
+      <div class="launch-zone">
+        <button class="rocket-button" id="launchRocket" aria-label="Lanzar fuegos artificiales">
+          <span class="rocket">🚀</span>
+        </button>
+      </div>
+      <div class="launch-hint">Toca el cohete para comenzar</div>
+      <button class="launch-button" id="launchText">ENCENDER LA NOCHE ✨</button>
     </div>
+  </section>
 
-    <h1>NO ERA UN ERROR.</h1>
-
-    <p class="subtitle">
-      Hay algo esperando al otro lado.<br>
-      Por ahora, solo queda esperar.
-    </p>
-
-    <div class="rule"></div>
-
-    <section class="timer" aria-label="Cuenta regresiva">
-      <div class="unit">
-        <span class="number" id="days">000</span>
-        <span class="label">DÍAS</span>
+  <main class="experience" id="experience" aria-live="polite">
+    <div class="content">
+      <div class="step-label" id="stepLabel">01 · Un deseo</div>
+      <section class="panel" id="stepPanel">
+        <!-- Las tres partes se generan desde la sección CONFIGURACIÓN de JavaScript porque de otra forma no quedaba god xd -->
+      </section>
+      <div class="controls">
+        <button class="nav-btn" id="prevBtn">← Anterior</button>
+        <span class="progress" id="progress">1 / 3</span>
+        <button class="nav-btn primary" id="nextBtn">Siguiente →</button>
       </div>
-
-      <div class="unit">
-        <span class="number" id="hours">00</span>
-        <span class="label">HORAS</span>
-      </div>
-
-      <div class="unit">
-        <span class="number" id="minutes">00</span>
-        <span class="label">MINUTOS</span>
-      </div>
-
-      <div class="unit">
-        <span class="number" id="seconds">00</span>
-        <span class="label">SEGUNDOS</span>
-      </div>
-    </section>
-
-    <footer>CONEXIÓN ESTABLE // ESPERA INICIADA</footer>
+      <button class="restart" id="restartBtn">Volver a ver los fuegos artificiales</button>
+    </div>
   </main>
 
-  <!-- BOTÓN TRANSPARENTE DE LA ESQUINA -->
-  <button
-    class="secret-button"
-    id="secretButton"
-    aria-label="Abrir pista"
-    aria-haspopup="dialog"
-    aria-expanded="false"
-    title="..."
-  >?</button>
 
-  <!-- VENTANA SECRETA -->
-  <div
-    class="secret-overlay"
-    id="secretOverlay"
-    aria-hidden="true"
-  >
-    <div
-      class="secret-window"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="secretTitle"
-    >
+  <!-- ?boton? -->
+  <button class="secret-button" id="secretButton" aria-label="Abrir mensaje secreto"
+          aria-haspopup="dialog" aria-expanded="false" title="Un pequeño secreto">✧</button>
 
-      <button
-        class="secret-close"
-        id="secretClose"
-        aria-label="Cerrar"
-      >&times;</button>
-
-      <div class="secret-title" id="secretTitle">
-        MENSAJE ENCONTRADO
-      </div>
-
-      <p class="secret-message">
-        En el pasado o futuro tu me veraz
-        pero puede que el cuestionario fallaras,
-        fijate en las letras aleatorias no son....
-        en ellas encontraras el verdadero final
-      </p>
-
+  <!-- VENTANA DEL MENSAJE SECRETO -->
+  <div class="secret-overlay" id="secretOverlay" aria-hidden="true">
+    <section class="secret-window" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+      <button class="secret-close" id="secretClose" aria-label="Cerrar">&times;</button>
+      <div class="secret-title" id="secretTitle">Un mensaje escondido</div>
+      <p class="secret-message" id="secretMessage"></p>
       <div class="secret-line"></div>
-
-    </div>
+    </section>
   </div>
 
   <script>
-    // CUENTA REGRESIVA
+    /* =========================================================
+       CONFIGURACIÓN: EDITA AQUÍ TUS TEXTOS Y TUS FOTOGRAFÍAS
+       ---------------------------------------------------------
+       1) Guarda tus fotos dentro de una carpeta llamada "fotos".
+       2) Cambia los nombres de archivo de los ejemplos por los tuyos.
+       3) Puedes modificar todos los mensajes sin tocar el diseño.
+       ========================================================= */
 
-    // La cuenta termina al comenzar el 28 de noviembre de 2026 en Perú (UTC-5).
-    const target = new Date("2026-11-28T00:00:00-05:00").getTime();
+    const CONTENT = {
+      firstTitle: "Un año por terminar, pero lo bonito permanece y continua.",
+      firstMessage: `Quiero desearte un año lleno de momentos que te hagan sonreír,
+de personas que te queremos mucho y de sueños que poco a poco
+encuentren su camino 🤗.
 
-    const ids = {
-      days: document.getElementById("days"),
-      hours: document.getElementById("hours"),
-      minutes: document.getElementById("minutes"),
-      seconds: document.getElementById("seconds")
+Gracias por cada recuerdo, cada risa/sonrisa y cada instante compartido.
+Que lo que viene nos encuentre con el corazón lleno de ilusión y mucha más clarida.`,
+      firstSignature: "Por todo lo bonito que está por venir 🫂✨",
+
+      collageTitle: "Pequeños momentos, grandes recuerdos.",
+      collagePhotos: [
+        "fotos/recuerdo-1.jpg",
+        "fotos/recuerdo-2.jpg",
+        "fotos/recuerdo-3.jpg",
+        "fotos/recuerdo-4.jpg"
+      ],
+      collageMessage: "Y entre tantos días, siempre habrá momentos que valga la pena guardar. ❤️",
+
+      finalTitle: "Por un nuevo comienzo.",
+      finalMessage: `Que este nuevo año nos regale nuevas historias,
+más abrazos, más aventuras y muchísimas razones para estar juntos 🫂.
+
+Ojalá esta foto sea el comienzo de otro recuerdo inolvidable.`,
+      finalPhoto: "fotos/ano-nuevo.jpg",
+      finalPhotoAlt: "Nuestro recuerdo de Año Nuevo",
+
+      // MENSAJE OCULTO: edita este texto a tu gusto.
+      secretMessage: `Si encontraste este pequeño rincón, quería dejarte algo más:
+
+Gracias por formar parte de mis sueños y motivaciones.
+Ojalá la vida nos siga regalando motivos para coincidir,
+sonreír y guardar muchitos más momentos bonitos. ✨
+Aunque ambos sabemos que esto no acaba aqui... ten la continuación espero y este terminada...
+`
     };
 
-    function updateCountdown() {
-      let remaining = Math.max(0, target - Date.now());
+    /* =========================================================
+       FIN DE LA CONFIGURACIÓN
+       ========================================================= */
 
-      const day = 86400000;
-      const hour = 3600000;
-      const minute = 60000;
+    const intro = document.getElementById("intro");
+    const experience = document.getElementById("experience");
+    const panel = document.getElementById("stepPanel");
+    const stepLabel = document.getElementById("stepLabel");
+    const progress = document.getElementById("progress");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let currentStep = 0;
+    let launched = false;
 
-      const d = Math.floor(remaining / day);
-      remaining %= day;
-
-      const h = Math.floor(remaining / hour);
-      remaining %= hour;
-
-      const m = Math.floor(remaining / minute);
-      remaining %= minute;
-
-      const s = Math.floor(remaining / 1000);
-
-      ids.days.textContent = String(d).padStart(3, "0");
-      ids.hours.textContent = String(h).padStart(2, "0");
-      ids.minutes.textContent = String(m).padStart(2, "0");
-      ids.seconds.textContent = String(s).padStart(2, "0");
-
-      if (target <= Date.now()) {
-        document.querySelector(".subtitle").innerHTML =
-          "El momento ha llegado.<br>La espera terminó.";
-
-        document.querySelector("footer").textContent =
-          "SEÑAL RECIBIDA // DESTINO ALCANZADO";
-      }
+    function photoCard(src, index) {
+      return `<div class="photo-card" style="--tilt:${index % 2 ? 2 : -2}deg">
+        <div class="placeholder">Tu recuerdo ${index + 1}<br><small>Agrega una foto en CONFIGURACIÓN</small></div>
+        <img src="${src}" alt="Fotografía del recuerdo ${index + 1}" loading="lazy">
+      </div>`;
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+    function renderStep() {
+      const step = currentStep;
+      progress.textContent = `${step + 1} / 3`;
+      prevBtn.disabled = step === 0;
+      nextBtn.textContent = step === 2 ? "Volver al inicio ↺" : "Siguiente →";
 
+      if (step === 0) {
+        stepLabel.textContent = "01 · Un deseo";
+        panel.innerHTML = `
+          <div class="eyebrow">Feliz Navidad y próspero Año Nuevo</div>
+          <h2>${CONTENT.firstTitle}</h2>
+          <div class="divider"></div>
+          <p class="message">${CONTENT.firstMessage}</p>
+          <div class="signature">${CONTENT.firstSignature}</div>`;
+      } else if (step === 1) {
+        stepLabel.textContent = "02 · Nuestros recuerdos";
+        panel.innerHTML = `
+          <div class="eyebrow">Una colección de momentos</div>
+          <h2>${CONTENT.collageTitle}</h2>
+          <div class="collage">${CONTENT.collagePhotos.map(photoCard).join("")}</div>
+          <p class="photo-note">${CONTENT.collageMessage}</p>`;
+        panel.querySelectorAll(".photo-card img").forEach(img => {
+          img.addEventListener("load", () => img.parentElement.classList.add("has-image"));
+          img.addEventListener("error", () => img.removeAttribute("src"));
+          if (img.complete && img.naturalWidth > 0) img.parentElement.classList.add("has-image");
+        });
+      } else {
+        stepLabel.textContent = "03 · Una última foto";
+        panel.innerHTML = `
+          <div class="eyebrow">El comienzo de otra historia</div>
+          <h2>${CONTENT.finalTitle}</h2>
+          <div class="final-layout">
+            <p class="final-copy">${CONTENT.finalMessage}</p>
+            <div class="final-photo">
+              <div class="final-placeholder">Foto de año nuevo</div>
+              <img src="${CONTENT.finalPhoto}" alt="${CONTENT.finalPhotoAlt}">
+            </div>
+          </div>`;
+        const img = panel.querySelector(".final-photo img");
+        img.addEventListener("load", () => img.parentElement.classList.add("has-image"));
+        img.addEventListener("error", () => img.removeAttribute("src"));
+        if (img.complete && img.naturalWidth > 0) img.parentElement.classList.add("has-image");
+      }
+      panel.animate([{ opacity: .25, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 450, easing: "ease-out" });
+    }
 
-    // SISTEMA DE LA PISTA SECRETA
+    function showExperience() {
+      intro.classList.add("hide");
+      experience.classList.add("visible");
+      currentStep = 0;
+      renderStep();
+    }
 
+    function goNext() {
+      if (currentStep < 2) currentStep++;
+      else {
+        currentStep = 0;
+        experience.classList.remove("visible");
+        intro.classList.remove("hide");
+        launched = false;
+      }
+      renderStep();
+    }
+    function goPrev() { if (currentStep > 0) { currentStep--; renderStep(); } }
+
+    nextBtn.addEventListener("click", goNext);
+    prevBtn.addEventListener("click", goPrev);
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      experience.classList.remove("visible");
+      intro.classList.remove("hide");
+      currentStep = 0;
+      launched = false;
+    });
+
+    // Fuegos artificiales dibujados en canvas, sin imágenes externas.
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let rockets = [];
+    let animationFrame;
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      canvas.style.width = innerWidth + "px";
+      canvas.style.height = innerHeight + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function burst(x, y) {
+      const colors = ["#f6d58a", "#fff3cf", "#f2a6b3", "#a8c8ff", "#e9a7ff"];
+      const count = 105;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.1 + Math.random() * 4.3;
+        particles.push({
+          x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          life: 55 + Math.random() * 35, max: 90,
+          size: 1 + Math.random() * 2.3,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+    function launch() {
+      if (launched) return;
+      launched = true;
+      const x = innerWidth / 2;
+      const startY = innerHeight * .78;
+      const endY = innerHeight * .22;
+      rockets.push({ x, y: startY, endY, speed: 10, trail: [] });
+      setTimeout(() => {
+        burst(x, endY);
+        setTimeout(showExperience, 850);
+      }, 750);
+    }
+    document.getElementById("launchRocket").addEventListener("click", launch);
+    document.getElementById("launchText").addEventListener("click", launch);
+
+    function animate() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      rockets.forEach((r, i) => {
+        r.trail.push({ x: r.x, y: r.y });
+        if (r.trail.length > 12) r.trail.shift();
+        r.y -= r.speed;
+        r.trail.forEach((p, n) => {
+          ctx.beginPath(); ctx.arc(p.x, p.y, 2.5 * n / r.trail.length, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,205,125,${n / r.trail.length * .65})`; ctx.fill();
+        });
+        ctx.beginPath(); ctx.arc(r.x, r.y, 3, 0, Math.PI * 2); ctx.fillStyle = "#fff1bd"; ctx.fill();
+        if (r.y <= r.endY) rockets.splice(i, 1);
+      });
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += .035; p.vx *= .985; p.vy *= .985; p.life--;
+        ctx.globalAlpha = Math.max(0, p.life / p.max);
+        ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      animationFrame = requestAnimationFrame(animate);
+    }
+    animate();
+
+    // Un pequeño destello ambiental mientras se está en la portada.
+    setInterval(() => {
+      if (!launched && !experience.classList.contains("visible")) {
+        burst(Math.random() * innerWidth, Math.random() * innerHeight * .42);
+      }
+    }, 4200);
+
+    // MENSAJE SECRETO DE LA ESQUINA
     const secretButton = document.getElementById("secretButton");
     const secretOverlay = document.getElementById("secretOverlay");
     const secretClose = document.getElementById("secretClose");
+    const secretMessage = document.getElementById("secretMessage");
+    secretMessage.textContent = CONTENT.secretMessage;
 
     function openSecret() {
       secretOverlay.classList.add("active");
@@ -417,32 +478,22 @@
       secretButton.setAttribute("aria-expanded", "true");
       secretClose.focus();
     }
-
     function closeSecret() {
       secretOverlay.classList.remove("active");
       secretOverlay.setAttribute("aria-hidden", "true");
       secretButton.setAttribute("aria-expanded", "false");
       secretButton.focus();
     }
-
     secretButton.addEventListener("click", openSecret);
     secretClose.addEventListener("click", closeSecret);
-
-    // Cerrar al pulsar fuera de la ventana.
-    secretOverlay.addEventListener("click", (event) => {
-      if (event.target === secretOverlay) {
-        closeSecret();
-      }
+    secretOverlay.addEventListener("click", event => {
+      if (event.target === secretOverlay) closeSecret();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && secretOverlay.classList.contains("active")) closeSecret();
     });
 
-    // Cerrar con ESC.
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" &&
-          secretOverlay.classList.contains("active")) {
-        closeSecret();
-      }
-    });
   </script>
-
 </body>
 </html>
+<!-- si lees esto es porque bueno me conoces bien, creeme que por mi parte todo esto es algo especial que estoy haciendo exclusivo para ti unu por esa misma razon es por la que te quiero mucho por lo atenta/acertiva/predictiva que eres male 💕 -->
